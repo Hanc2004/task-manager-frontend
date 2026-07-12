@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Manager Frontend
+
+A full-stack task management application built with Next.js and Tailwind CSS, consuming the [Auth API](https://github.com/Hanc2004/auth-api) backend.
+
+## Live Demo
+**App:** `https://task-manager-frontend-jjjp.vercel.app/dashboard`  
+**Backend API:** `https://auth-api-2zd0.onrender.com`
+
+## Features
+- User registration and login with JWT authentication
+- Persistent login state via localStorage and React Context
+- Create, edit, and delete tasks with status tracking
+- Role-based UI — admin and regular user see different views
+- Admin panel with user overview and task completion progress bars
+- Protected routes — unauthenticated users redirected to login
+- Non-admins redirected away from admin panel automatically
+- Responsive design with Tailwind CSS
+
+## Tech Stack
+- **Framework:** Next.js 16 (App Router)
+- **Styling:** Tailwind CSS
+- **State management:** React Context API
+- **Auth:** JWT stored in localStorage
+- **Deployment:** Vercel
+
+## Project Structure
+
+## Pages
+
+| Page | Route | Access | Description |
+|------|-------|--------|-------------|
+| Home | `/` | Public | Redirects based on auth state |
+| Login | `/login` | Public | Email/password login form |
+| Register | `/register` | Public | New account registration |
+| Dashboard | `/dashboard` | Protected | Create, edit, delete tasks |
+| Admin Panel | `/admin` | Admin only | User overview + all tasks |
+
+## Role-Based Access
+
+**Regular users:**
+- See only their own tasks on the dashboard
+- Cannot access the admin panel (redirected to dashboard)
+
+**Admins:**
+- See all tasks across all users on the dashboard
+- Each task shows the owner's name
+- Access to admin panel with user overview cards and completion progress bars
+- Full task table showing every task in the system
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+
+- Auth API running locally or deployed
 
+### Local Setup
 ```bash
+# Clone the repo
+git clone https://github.com/Hanc2004/task-manager-frontend.git
+cd task-manager-frontend
+
+# Install dependencies
+npm install
+
+# Create environment file
+echo "NEXT_PUBLIC_API_URL=http://localhost:5000" > .env.local
+
+# Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+For production, set this to your deployed backend URL in the Vercel dashboard.
 
-## Learn More
+## Deployment
+The frontend is deployed on Vercel with automatic deployments on every push to `main`. The `NEXT_PUBLIC_API_URL` environment variable is configured in the Vercel dashboard to point to the Render backend.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Related
+- Backend repository: [auth-api](https://github.com/Hanc2004/auth-api)
+- Data pipeline: [fintech-pipeline](https://github.com/Hanc2004/fintech-pipeline)
